@@ -1,0 +1,38 @@
+[
+  {
+    "id": "Q1",
+    "company": "Infosys",
+    "question": "What was Infosys consolidated revenue and net profit in FY 2025-26?",
+    "expected_keywords": ["1,78,650", "29,440", "revenue"]
+  },
+  {
+    "id": "Q2",
+    "company": "Infosys",
+    "question": "How did Project Maximus and Infosys Topaz contribute to margins and AI strategy in FY 2026?",
+    "expected_keywords": ["Project Maximus", "Topaz", "AI"]
+  },
+  {
+    "id": "Q3",
+    "company": "TCS",
+    "question": "What was TCS EBIT operating margin and order book TCV in FY 2026?",
+    "expected_keywords": ["25.0%", "40.7", "margin"]
+  },
+  {
+    "id": "Q4",
+    "company": "TCS",
+    "question": "What is TCS Build-Acquire-Partner approach and enterprise AI strategy in FY 2026?",
+    "expected_keywords": ["Build", "AI", "2026"]
+  },
+  {
+    "id": "Q5",
+    "company": "TCS",
+    "question": "What was TCS operating cash flow and profit before working capital changes in FY 2025-26?",
+    "expected_keywords": ["52,094", "cash", "operating"]
+  },
+  {
+    "id": "Q6",
+    "company": "Infosys",
+    "question": "What was Infosys free cash flow and capital allocation in FY 2025-26?",
+    "expected_keywords": ["33,097", "cash", "2026"]
+  }
+]

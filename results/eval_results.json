@@ -1,0 +1,87 @@
+{
+  "top_k": 3,
+  "total_queries": 6,
+  "hit_rate_at_k": 1.0,
+  "mrr_at_k": 1.0,
+  "avg_keyword_recall": 0.8889,
+  "details": [
+    {
+      "id": "Q1",
+      "company": "Infosys",
+      "hit_at_k": 1,
+      "first_rank": 1,
+      "keyword_recall": 0.667,
+      "top_pages": [
+        33,
+        356,
+        210
+      ],
+      "top_score": 0.7668
+    },
+    {
+      "id": "Q2",
+      "company": "Infosys",
+      "hit_at_k": 1,
+      "first_rank": 1,
+      "keyword_recall": 1.0,
+      "top_pages": [
+        77,
+        18,
+        87
+      ],
+      "top_score": 0.597
+    },
+    {
+      "id": "Q3",
+      "company": "TCS",
+      "hit_at_k": 1,
+      "first_rank": 1,
+      "keyword_recall": 1.0,
+      "top_pages": [
+        58,
+        271,
+        187
+      ],
+      "top_score": 0.6915
+    },
+    {
+      "id": "Q4",
+      "company": "TCS",
+      "hit_at_k": 1,
+      "first_rank": 1,
+      "keyword_recall": 1.0,
+      "top_pages": [
+        14,
+        57,
+        57
+      ],
+      "top_score": 0.6811
+    },
+    {
+      "id": "Q5",
+      "company": "TCS",
+      "hit_at_k": 1,
+      "first_rank": 1,
+      "keyword_recall": 0.667,
+      "top_pages": [
+        24,
+        24,
+        172
+      ],
+      "top_score": 0.5962
+    },
+    {
+      "id": "Q6",
+      "company": "Infosys",
+      "hit_at_k": 1,
+      "first_rank": 1,
+      "keyword_recall": 1.0,
+      "top_pages": [
+        36,
+        216,
+        26
+      ],
+      "top_score": 0.6921
+    }
+  ]
+}
