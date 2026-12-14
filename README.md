@@ -1,102 +1,60 @@
-\# FinSight — Financial Report Intelligence Platform
+# PaperPilot
+Agentic Research Paper Assistant & RAG Synthesizer
+**PaperPilot** is a Retrieval-Augmented Generation (RAG) and agentic research assistant prototype for indexing, querying, and synthesizing insights from research papers with grounded citations.
 
+It combines local vector retrieval (`ChromaDB`), Gemini models, an agentic orchestrator, a 10-scenario evaluation suite, a Streamlit interface, and a 12-section technical report (`reports/PaperPilot_Project_Report.pdf`).
 
+**Research prototype notice:** This project was developed for research exploration and academic demonstration. Outputs should be verified against primary sources and are not validated for production or clinical/financial decisions.
 
-FinSight is an end-to-end Retrieval-Augmented Generation (RAG) and financial analytics platform designed to query, compare, and visualize multi-hundred-page corporate annual reports (\*\*Infosys\*\* and \*\*TCS\*\* Integrated Annual Reports for \*\*FY 2025–26\*\*) with page-level citation grounding.
+## Features
+- Local document indexing and semantic retrieval with `ChromaDB`.
+- Multi-step agentic orchestration and grounded citations.
+- Automated evaluation across **10 test scenarios** (`tests/`).
+- GitHub Actions CI workflow for automated checks.
+- Interactive **Streamlit** web application (`app.py`) and 12-section report (`reports/PaperPilot_Project_Report.pdf`).
 
+## Installation
+The application was successfully tested locally on Windows.
 
+1. Open Command Prompt in the project folder.
 
-\## Architecture \& Workflow
+2. Install dependencies:
 
+python -m pip install -r requirements.txt
+3. Configure environment variables from `.env.example` and run the application:
 
+python -m streamlit run app.py
+4. Open http://localhost:8501 in your browser.
 
-1\. \*\*PDF Ingestion \& Page-Aware Chunking (`ingest.py`)\*\*
+## Project Structure
 
-&#x20;  - Extracts text page-by-page using \*\*PyMuPDF (`pymupdf`)\*\* from `data/raw/infosys-1.pdf` and `data/raw/tcs1.pdf`.
+PaperPilot/
 
-&#x20;  - Creates overlapping text chunks tagged with `company`, `page`, and `chunk\_id` metadata.
+|-- app.py
 
-2\. \*\*Vector Indexing (`index/finsight.faiss` \& `index/records.json`)\*\*
+|-- requirements.txt
 
-&#x20;  - Encodes \*\*3,927 chunks\*\* using `sentence-transformers` (`all-MiniLM-L6-v2`) with normalized embeddings and FAISS similarity search.
+|-- .env.example
 
-3\. \*\*Balanced Cross-Company Retrieval \& Grounding (`src/rag\_engine.py`)\*\*
+|-- .gitignore
 
-&#x20;  - Retrieves top-$k$ passages per selected company so larger reports never crowd out peer comparisons.
+|-- README.md
 
-&#x20;  - Normalizes split number formatting in PDFs and attaches explicit page numbers to every citation.
+|-- tests/
 
-4\. \*\*Interactive Web Application \& Charts (`app.py`, `src/charts.py`, `finsight\_app.py`)\*\*
+|-- reports/
 
-&#x20;  - Provides a \*\*Streamlit\*\* interface with cross-company RAG Q\&A, expandable page evidence cards, and \*\*Plotly\*\* financial comparison charts.
+|   |-- PaperPilot_Project_Report.pdf
 
-5\. \*\*Automated Retrieval Evaluation (`tests/evaluate\_rag.py`)\*\*
+## Limitations and Future Improvements
+- Expand benchmark coverage beyond the initial 10 evaluation scenarios.
+- Improve citation verification and handling of dense tables/figures in PDFs.
+- Add broader edge-case handling for missing context and abstention.
 
-&#x20;  - Benchmarks retrieval accuracy on FY 2025–26 queries and exports results to `results/eval\_results.json`.
+## Acknowledgements
+- Research papers and open-source RAG/agentic tooling.
+- ChromaDB, Google Gemini API, and Streamlit.
+- FPDF2.
 
-
-
-\## Evaluation Summary (`top\_k = 3`, 6 FY 2025–26 Queries)
-
-
-
-| Metric | Score | Notes |
-
-| :--- | :---: | :--- |
-
-| \*\*Hit Rate @ 3\*\* | \*\*1.0000\*\* (6/6) | Relevant page retrieved in top 3 for every query |
-
-| \*\*MRR @ 3\*\* | \*\*1.0000\*\* | First relevant match ranked #1 across all 6 queries |
-
-| \*\*Avg. Keyword Recall\*\* | \*\*0.8889\*\* | 1.000 on Q2, Q3, Q4, Q6; 0.667 on Q1 \& Q5 |
-
-
-
-\## Project Structure
-
-
-
-```text
-
-finsight/
-
-├── data/
-
-│   └── raw/
-
-│       ├── infosys-1.pdf          # Infosys Integrated Annual Report 2025-26
-
-│       └── tcs1.pdf               # TCS Integrated Annual Report 2025-26
-
-├── index/
-
-│   ├── finsight.faiss             # FAISS vector index (3,927 chunks)
-
-│   └── records.json               # Chunk text + company/page metadata
-
-├── src/
-
-│   ├── rag\_engine.py              # Balanced retrieval \& page-cited synthesis
-
-│   └── charts.py                  # Interactive Plotly comparison charts
-
-├── tests/
-
-│   ├── test\_dataset.json          # FY 2025-26 evaluation queries
-
-│   └── evaluate\_rag.py            # Hit@K, MRR@K \& keyword recall runner
-
-├── results/
-
-│   └── eval\_results.json          # Saved evaluation output
-
-├── app.py                         # Streamlit web application
-
-├── finsight\_app.py                # CLI Q\&A + standalone HTML chart generator
-
-├── ingest.py                      # PDF ingestion \& FAISS indexing script
-
-├── query.py                       # CLI retrieval sanity check
-
-└── requirements.txt               # Python package dependencies
-
+## License
+Please check the terms of underlying papers, datasets, and APIs before redistribution. A separate license for the project code may be added after reviewing applicable rights.
